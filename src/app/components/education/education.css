@@ -1,0 +1,12 @@
+.edu-card {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+  border: 1px solid var(--border); border-radius: 20px; background: var(--surface);
+  padding: clamp(24px, 4vw, 40px);
+}
+.edu-card h3 { font-family: var(--font-head); font-size: clamp(1.15rem, 2vw, 1.5rem); margin-bottom: 6px; }
+.edu-card p { color: var(--text-dim); }
+.edu-card__meta { display: flex; align-items: center; gap: 14px; color: var(--text-dim); font-family: var(--font-head); }
+.edu-card__cgpa {
+  padding: 7px 16px; border-radius: 99px; font-weight: 600; color: #fff;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+}

@@ -1,0 +1,23 @@
+.scroll-progress {
+  position: fixed; top: 0; left: 0; z-index: 60;
+  height: 3px; width: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; will-change: transform; }
+.orb--1 { width: 520px; height: 520px; top: -140px; right: -120px; background: radial-gradient(circle, rgba(124,92,255,0.5), transparent 70%); animation: drift 16s ease-in-out infinite alternate; }
+.orb--2 { width: 420px; height: 420px; bottom: 5%; left: -160px; background: radial-gradient(circle, rgba(77,208,255,0.32), transparent 70%); animation: drift 20s 2s ease-in-out infinite alternate-reverse; }
+.orb--3 { width: 340px; height: 340px; top: 45%; left: 55%; background: radial-gradient(circle, rgba(177,122,255,0.28), transparent 70%); animation: drift 24s 1s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(50px, -40px) scale(1.12); } }
+
+.footer {
+  position: relative; z-index: 1;
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  max-width: 1200px; margin: 0 auto;
+  padding: 28px clamp(20px, 5vw, 64px);
+  border-top: 1px solid var(--border);
+  color: var(--text-dim); font-size: 0.85rem;
+}

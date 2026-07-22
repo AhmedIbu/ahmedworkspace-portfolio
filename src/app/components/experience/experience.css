@@ -1,0 +1,23 @@
+.xp-card {
+  border: 1px solid var(--border); border-radius: 24px;
+  background: linear-gradient(160deg, rgba(124, 92, 255, 0.08), var(--surface) 40%);
+  padding: clamp(28px, 4vw, 48px);
+  position: relative; overflow: hidden;
+}
+.xp-card::after {
+  content: ""; position: absolute; top: -60px; right: -60px; width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(124, 92, 255, 0.22), transparent 70%);
+  pointer-events: none;
+}
+.xp-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.xp-card__role { font-family: var(--font-head); font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.xp-card__company { color: var(--accent-2); font-weight: 500; margin-top: 4px; }
+.xp-card__period {
+  font-family: var(--font-head); font-size: 0.88rem; letter-spacing: 0.08em;
+  padding: 8px 18px; border-radius: 99px; border: 1px solid var(--border); color: var(--text-dim);
+  white-space: nowrap;
+}
+.xp-card__list { list-style: none; display: grid; gap: 16px; }
+.xp-card__list li { padding-left: 28px; position: relative; color: var(--text-dim); }
+.xp-card__list li::before { content: "▸"; position: absolute; left: 4px; color: var(--accent-2); }
+.xp-card__list strong { color: var(--text); }

@@ -1,0 +1,31 @@
+<section class="section skills" id="skills">
+  <p class="section__index" appReveal>Skills</p>
+  <h2 class="section__title" appRevealTitle>My <span class="accent">toolkit.</span></h2>
+</section>
+
+<div class="marquee" aria-hidden="true" appReveal>
+  <div class="marquee__row marquee__row--left">
+    <div class="marquee__inner">
+      @for (item of marqueeTop; track $index) {<span>{{ item }}</span>}
+      @for (item of marqueeTop; track $index) {<span>{{ item }}</span>}
+    </div>
+  </div>
+  <div class="marquee__row marquee__row--right">
+    <div class="marquee__inner">
+      @for (item of marqueeBottom; track $index) {<span>{{ item }}</span>}
+      @for (item of marqueeBottom; track $index) {<span>{{ item }}</span>}
+    </div>
+  </div>
+</div>
+
+<section class="section skills-grid-wrap">
+  <div class="skills__grid" appRevealStagger>
+    @for (card of cards; track card.title) {
+      <div class="skill-card" appTilt>
+        <span class="skill-card__icon">{{ card.icon }}</span>
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.body }}</p>
+      </div>
+    }
+  </div>
+</section>

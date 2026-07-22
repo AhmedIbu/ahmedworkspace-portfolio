@@ -1,0 +1,123 @@
+<section class="section projects" id="projects">
+  <p class="section__index" appReveal>Projects</p>
+  <h2 class="section__title" appRevealTitle>Selected <span class="accent">work.</span></h2>
+
+  <div class="project__filters" appRevealStagger [staggerEach]="0.03">
+    @for (tag of filters(); track tag) {
+      <button class="filter-pill" [class.is-active]="activeFilter() === tag" data-hover (click)="setFilter(tag)">{{ tag }}</button>
+    }
+  </div>
+
+  @for (project of filtered(); track project.num) {
+    <article class="project" [class.project--flip]="project.flip">
+      <div class="project__visual" appTilt>
+        @if (project.images?.length) {
+          <div class="mock mock--shot">
+            <div class="mock__bar"><span></span><span></span><span></span></div>
+            <div class="mock__body mock__body--shot">
+              <img [src]="project.images![0]" [alt]="project.title + ' — screenshot'" loading="lazy" />
+            </div>
+          </div>
+        } @else {
+        @switch (project.mock) {
+          @case ('dashboard') {
+            <div class="mock mock--dashboard">
+              <div class="mock__bar"><span></span><span></span><span></span></div>
+              <div class="mock__body">
+                <div class="mock__sidebar"></div>
+                <div class="mock__charts">
+                  <div class="mock__chart-row">
+                    <div class="mock__kpi"></div><div class="mock__kpi"></div><div class="mock__kpi"></div>
+                  </div>
+                  <div class="mock__bars">
+                    <i style="--h:60%"></i><i style="--h:85%"></i><i style="--h:45%"></i><i style="--h:95%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:80%"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+          @case ('doc') {
+            <div class="mock mock--doc">
+              <div class="mock__bar"><span></span><span></span><span></span></div>
+              <div class="mock__body mock__body--doc">
+                <div class="mock__page">
+                  <div class="mock__line mock__line--title"></div>
+                  <div class="mock__line"></div>
+                  <div class="mock__line mock__line--short"></div>
+                  <div class="mock__table">
+                    <i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="mock__stamp">PDF</div>
+                </div>
+                <div class="mock__page mock__page--behind"></div>
+              </div>
+            </div>
+          }
+          @case ('store') {
+            <div class="mock mock--store">
+              <div class="mock__bar"><span></span><span></span><span></span></div>
+              <div class="mock__body mock__body--store">
+                <div class="mock__storehead"></div>
+                <div class="mock__products">
+                  <div class="mock__product"></div>
+                  <div class="mock__product"></div>
+                  <div class="mock__product"></div>
+                  <div class="mock__product"></div>
+                  <div class="mock__product"></div>
+                  <div class="mock__product"></div>
+                </div>
+                <div class="mock__locales"><span>EN</span><span>FR</span><span>DE</span><span>ES</span><span>+6</span></div>
+              </div>
+            </div>
+          }
+          @case ('map') {
+            <div class="mock mock--map">
+              <div class="mock__bar"><span></span><span></span><span></span></div>
+              <div class="mock__body mock__body--map">
+                <div class="mock__mapgrid"></div>
+                <span class="mock__pin mock__pin--1">📍</span>
+                <span class="mock__pin mock__pin--2">📍</span>
+                <span class="mock__pin mock__pin--3">📍</span>
+                <div class="mock__cart">🛒 <i></i></div>
+              </div>
+            </div>
+          }
+          @case ('site') {
+            <div class="mock mock--site">
+              <div class="mock__bar"><span></span><span></span><span></span></div>
+              <div class="mock__body mock__body--site">
+                <div class="mock__hero-block">
+                  <div class="mock__line mock__line--title"></div>
+                  <div class="mock__line mock__line--short"></div>
+                </div>
+                <div class="mock__cards"><i></i><i></i><i></i></div>
+                <div class="mock__badge">SSR ⚡ hydrated</div>
+              </div>
+            </div>
+          }
+          @case ('event') {
+            <div class="mock mock--event">
+              <div class="mock__bar"><span></span><span></span><span></span></div>
+              <div class="mock__body mock__body--event">
+                <div class="mock__parallax-back"></div>
+                <div class="mock__parallax-mid"></div>
+                <div class="mock__moto">🏍️</div>
+                <div class="mock__line mock__line--title mock__line--center"></div>
+              </div>
+            </div>
+          }
+        }
+        }
+      </div>
+      <div class="project__info">
+        <span class="project__num">{{ project.num }}</span>
+        <h3 class="project__title">{{ project.title }}</h3>
+        <p class="project__desc">{{ project.desc }}</p>
+        <div class="project__tags">
+          @for (tag of project.tags; track tag) {<span>{{ tag }}</span>}
+        </div>
+        <button class="project__more" data-hover appMagnetic (click)="modalState.open(project)">View details <span>→</span></button>
+      </div>
+    </article>
+  }
+</section>

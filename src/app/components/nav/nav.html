@@ -1,0 +1,22 @@
+<header class="nav" [class.is-scrolled]="scrolled()" [class.is-hidden]="hidden()">
+  <a href="#hero" class="nav__logo" data-hover (click)="go($event, '#hero')">ahmed<span>.</span>workspace</a>
+  <div class="nav__right">
+    <nav class="nav__links">
+      @for (link of links; track link.target) {
+        <a [href]="link.target" data-hover (click)="go($event, link.target)">{{ link.label }}</a>
+      }
+      <a href="#contact" class="nav__cta" data-hover appMagnetic (click)="go($event, '#contact')">Let's talk</a>
+    </nav>
+    <button class="nav__theme" data-hover appMagnetic (click)="theme.toggle()"
+      [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
+      @if (theme.mode() === 'dark') { <span>☀</span> } @else { <span>🌙</span> }
+    </button>
+    <button class="nav__burger" [class.is-open]="menuOpen()" aria-label="Menu" data-hover (click)="toggleMenu()"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" [class.is-open]="menuOpen()">
+  @for (link of links; track link.target) {
+    <a [href]="link.target" (click)="go($event, link.target)">{{ link.label }}</a>
+  }
+</div>

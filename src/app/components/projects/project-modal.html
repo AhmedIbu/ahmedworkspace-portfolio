@@ -1,0 +1,34 @@
+@if (project(); as p) {
+  <div class="modal" #modalEl (click)="closed.emit()">
+    <div class="modal__content" #modalContentEl (click)="$event.stopPropagation()">
+      <button class="modal__close" data-hover (click)="closed.emit()" aria-label="Close">✕</button>
+
+      @if (p.images?.length) {
+        <div class="modal__shot">
+          <img #shotImg [alt]="p.title + ' — screenshot ' + (imageIndex() + 1)" loading="lazy" />
+          @if (p.images!.length > 1) {
+            <button class="modal__arrow modal__arrow--prev" data-hover (click)="prev()" aria-label="Previous screenshot">‹</button>
+            <button class="modal__arrow modal__arrow--next" data-hover (click)="next()" aria-label="Next screenshot">›</button>
+            <div class="modal__dots">
+              @for (_ of p.images!; track $index) {
+                <span class="modal__dot" [class.is-active]="$index === imageIndex()"></span>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <span class="modal__num">{{ p.num }}</span>
+      <h3 class="modal__title">{{ p.title }}</h3>
+      <p class="modal__desc">{{ p.desc }}</p>
+      @if (p.highlights?.length) {
+        <ul class="modal__list">
+          @for (h of p.highlights; track h) { <li>{{ h }}</li> }
+        </ul>
+      }
+      <div class="modal__tags">
+        @for (tag of p.tags; track tag) { <span>{{ tag }}</span> }
+      </div>
+    </div>
+  </div>
+}

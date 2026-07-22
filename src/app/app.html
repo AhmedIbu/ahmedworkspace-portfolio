@@ -1,0 +1,34 @@
+<app-preloader />
+
+<div class="scroll-progress" [style.transform]="'scaleX(' + scrollProgress() + ')'"></div>
+
+<app-starfield />
+
+<div class="orbs" aria-hidden="true">
+  <div class="orb orb--1" data-depth="0.04"></div>
+  <div class="orb orb--2" data-depth="0.08"></div>
+  <div class="orb orb--3" data-depth="0.06"></div>
+</div>
+
+<app-nav />
+
+<main>
+  <app-hero />
+  <app-about />
+  <app-skills />
+  <app-experience />
+  <app-projects />
+  <app-education />
+  <app-contact />
+</main>
+
+<footer class="footer" appReveal>
+  <span>© {{ year }} M Ahmed Ibrahim</span>
+  <span>ahmedworkspace.site</span>
+  <span>Bengaluru, India</span>
+</footer>
+
+<!-- Rendered at the app root (a sibling of <app-nav>, not nested under
+     <main>) so it never gets trapped inside main's stacking context —
+     that's what let the fixed header render above it before. -->
+<app-project-modal [project]="modalState.active()" (closed)="modalState.close()" />

@@ -1,0 +1,20 @@
+<section class="section about" id="about">
+  <p class="section__index" appReveal>About</p>
+  <h2 class="section__title" appRevealTitle>Two years of shipping<br /><span class="accent">production software.</span></h2>
+  <div class="about__grid">
+    <p class="about__text" appReveal="left">
+      Full-stack developer with 2 years of production experience independently owning
+      customer-facing web applications. Track record of shipping features end to end —
+      from analytics dashboards serving 100+ users to automated document pipelines —
+      from requirement to production with minimal supervision.
+    </p>
+    <div class="stats" appRevealStagger>
+      @for (stat of stats; track stat.label) {
+        <div class="stat">
+          <span class="stat__num" [appCountUp]="stat.value">0</span><span class="stat__suffix">{{ stat.suffix }}</span>
+          <span class="stat__label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
