@@ -1,14 +1,19 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, effect, inject, input, output, signal, untracked, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect,
+  inject, input, output, signal, untracked, viewChild
+} from '@angular/core';
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { Motion } from '../../core/motion';
-import type { Project } from './projects-data';
+import { type Project, projectThumb } from './projects-data';
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /**
- * Full-screen detail modal for one project: backdrop click, ✕ or Escape
- * to close. Shows the project's screenshots with manual prev/next —
- * unlike the card carousel this never auto-advances, so the visitor is
- * always in control while reading.
+ * Case-study modal: problem → what I built → impact, role, stack and an
+ * optional live link. Backdrop click, ✕ or Escape closes it; focus is
+ * trapped inside while open and handed back to the opener on close.
+ * Screenshots use manual prev/next and never auto-advance.
  */
 @Component({
   selector: 'app-project-modal',
@@ -21,13 +26,23 @@ export class ProjectModal {
   readonly closed = output<void>();
 
   protected readonly imageIndex = signal(0);
+  protected readonly galleryFailed = signal(false);
+  /** Screenshots, or the `<id>.webp` thumbnail convention when none are listed. */
+  protected readonly gallery = computed(() => {
+    const p = this.project();
+    if (!p) return [];
+    return p.images?.length ? p.images : [projectThumb(p)];
+  });
 
   private readonly shotImg = viewChild<ElementRef<HTMLImageElement>>('shotImg');
+  private readonly closeBtn = viewChild<ElementRef<HTMLButtonElement>>('closeBtn');
   private readonly modalEl = viewChild<ElementRef<HTMLElement>>('modalEl');
   private readonly modalContentEl = viewChild<ElementRef<HTMLElement>>('modalContentEl');
   private readonly motion = inject(Motion);
-  /** The project currently painted into the <img> — lets the effect tell a fresh open from a next/prev click. */
+  /** The project currently painted into the <img>: tells a fresh open from a next/prev click. */
   private mountedProject: Project | null = null;
+  /** Element focused before opening, so focus can return there on close. */
+  private returnFocus: HTMLElement | null = null;
 
   private modalLenis: Lenis | null = null;
   private modalLenisRaf = 0;
@@ -41,9 +56,27 @@ export class ProjectModal {
     document.addEventListener('keydown', onKey);
     destroyRef.onDestroy(() => document.removeEventListener('keydown', onKey));
 
+    // Focus management: move focus in on open, give it back on close.
+    effect(() => {
+      const btn = this.closeBtn()?.nativeElement;
+      if (btn && !this.returnFocus) {
+        this.returnFocus = (document.activeElement as HTMLElement | null) ?? document.body;
+        btn.focus({ preventScroll: true });
+      } else if (!btn && this.returnFocus) {
+        const target = this.returnFocus;
+        this.returnFocus = null;
+        target.focus({ preventScroll: true });
+      }
+    });
+
+    // Reset per-project gallery state when a different project opens.
+    effect(() => {
+      this.project();
+      untracked(() => this.galleryFailed.set(false));
+    });
+
     // Freeze the page's own scroll while open, and give the modal its own
-    // Lenis instance scoped to just its backdrop — same smooth, eased feel
-    // as the home page instead of a jerky native scrollbar.
+    // Lenis instance scoped to its backdrop: same eased feel as the page.
     effect(() => {
       const isOpen = !!this.project();
       const wrapper = this.modalEl()?.nativeElement;
@@ -71,11 +104,13 @@ export class ProjectModal {
 
     destroyRef.onDestroy(() => this.teardownModalScroll());
 
+    // Screenshot viewer: set the first image on open, crossfade on prev/next.
     effect(() => {
       const p = this.project();
+      const images = this.gallery();
       const idx = this.imageIndex();
       const img = this.shotImg()?.nativeElement;
-      if (!p || !img || !p.images?.length) {
+      if (!p || !img || !images.length) {
         this.mountedProject = null;
         return;
       }
@@ -88,13 +123,12 @@ export class ProjectModal {
           untracked(() => this.imageIndex.set(0));
           return;
         }
-        img.src = p.images[0];
+        img.src = images[0];
         gsap.set(img, { opacity: 1 });
         return;
       }
 
-      // same project, index moved via next()/prev() -> crossfade
-      const src = p.images[idx];
+      const src = images[idx];
       if (this.motion.prefersReduced) {
         img.src = src;
         return;
@@ -106,13 +140,32 @@ export class ProjectModal {
     });
   }
 
+  /** Keep Tab / Shift+Tab cycling inside the dialog. */
+  protected onKeydown(e: KeyboardEvent): void {
+    if (e.key !== 'Tab') return;
+    const root = this.modalContentEl()?.nativeElement;
+    if (!root) return;
+    const items = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE))
+      .filter(el => el.offsetParent !== null || el === document.activeElement);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   protected next(): void {
-    const total = this.project()?.images?.length ?? 0;
+    const total = this.gallery().length;
     if (total > 1) this.imageIndex.update(i => (i + 1) % total);
   }
 
   protected prev(): void {
-    const total = this.project()?.images?.length ?? 0;
+    const total = this.gallery().length;
     if (total > 1) this.imageIndex.update(i => (i - 1 + total) % total);
   }
 

@@ -1,16 +1,19 @@
 @if (project(); as p) {
   <div class="modal" #modalEl (click)="closed.emit()">
-    <div class="modal__content" #modalContentEl (click)="$event.stopPropagation()">
-      <button class="modal__close" data-hover (click)="closed.emit()" aria-label="Close">✕</button>
+    <div class="modal__content" #modalContentEl role="dialog" aria-modal="true"
+         aria-labelledby="case-study-title" (click)="$event.stopPropagation()" (keydown)="onKeydown($event)">
+      <button #closeBtn type="button" class="modal__close" data-hover (click)="closed.emit()" aria-label="Close case study">✕</button>
 
-      @if (p.images?.length) {
+      <!-- Screenshots -->
+      @if (gallery().length && !galleryFailed()) {
         <div class="modal__shot">
-          <img #shotImg [alt]="p.title + ' — screenshot ' + (imageIndex() + 1)" loading="lazy" />
-          @if (p.images!.length > 1) {
-            <button class="modal__arrow modal__arrow--prev" data-hover (click)="prev()" aria-label="Previous screenshot">‹</button>
-            <button class="modal__arrow modal__arrow--next" data-hover (click)="next()" aria-label="Next screenshot">›</button>
-            <div class="modal__dots">
-              @for (_ of p.images!; track $index) {
+          <img #shotImg [alt]="p.title + ' screenshot ' + (imageIndex() + 1) + ' of ' + gallery().length"
+               (error)="galleryFailed.set(true)" />
+          @if (gallery().length > 1) {
+            <button type="button" class="modal__arrow modal__arrow--prev" data-hover (click)="prev()" aria-label="Previous screenshot">‹</button>
+            <button type="button" class="modal__arrow modal__arrow--next" data-hover (click)="next()" aria-label="Next screenshot">›</button>
+            <div class="modal__dots" aria-hidden="true">
+              @for (_ of gallery(); track $index) {
                 <span class="modal__dot" [class.is-active]="$index === imageIndex()"></span>
               }
             </div>
@@ -18,17 +21,51 @@
         </div>
       }
 
-      <span class="modal__num">{{ p.num }}</span>
-      <h3 class="modal__title">{{ p.title }}</h3>
-      <p class="modal__desc">{{ p.desc }}</p>
-      @if (p.highlights?.length) {
-        <ul class="modal__list">
-          @for (h of p.highlights; track h) { <li>{{ h }}</li> }
+      <!-- Title -->
+      <p class="modal__eyebrow">{{ p.category.join(' · ') }}</p>
+      <h2 class="modal__title" id="case-study-title">{{ p.title }}</h2>
+      <p class="modal__tagline">{{ p.tagline }}</p>
+      @if (p.metrics.length) {
+        <ul class="modal__metrics" role="list" aria-label="Highlights">
+          @for (m of p.metrics; track m) { <li>{{ m }}</li> }
         </ul>
       }
-      <div class="modal__tags">
-        @for (tag of p.tags; track tag) { <span>{{ tag }}</span> }
+
+      <!-- Problem → built → impact -->
+      <section class="modal__block" aria-labelledby="cs-problem">
+        <h3 class="modal__heading" id="cs-problem">The problem</h3>
+        <p class="modal__text">{{ p.problem }}</p>
+      </section>
+      <section class="modal__block" aria-labelledby="cs-built">
+        <h3 class="modal__heading" id="cs-built">What I built</h3>
+        <ul class="modal__list">
+          @for (b of p.built; track b) { <li>{{ b }}</li> }
+        </ul>
+      </section>
+      <section class="modal__block" aria-labelledby="cs-impact">
+        <h3 class="modal__heading" id="cs-impact">Impact</h3>
+        <p class="modal__text">{{ p.impact }}</p>
+      </section>
+
+      <!-- Role & stack -->
+      <div class="modal__meta">
+        <section class="modal__block" aria-labelledby="cs-role">
+          <h3 class="modal__heading" id="cs-role">My role</h3>
+          <p class="modal__text">{{ p.role }}</p>
+        </section>
+        <section class="modal__block" aria-labelledby="cs-stack">
+          <h3 class="modal__heading" id="cs-stack">Tech stack</h3>
+          <ul class="modal__tags" role="list">
+            @for (t of p.stack; track t) { <li>{{ t }}</li> }
+          </ul>
+        </section>
       </div>
+
+      @if (p.liveUrl) {
+        <a class="modal__live" data-hover [href]="p.liveUrl" target="_blank" rel="noopener noreferrer">
+          Visit live site <span aria-hidden="true">↗</span><span class="modal__sr-only"> (opens in a new tab)</span>
+        </a>
+      }
     </div>
   </div>
 }
