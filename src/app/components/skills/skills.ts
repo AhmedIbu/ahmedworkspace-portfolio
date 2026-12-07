@@ -12,15 +12,15 @@ import { Tilt } from '../../directives/tilt';
   styleUrl: './skills.css'
 })
 export class Skills {
-  protected readonly marqueeTop = ['React.js', 'Angular 21', 'TypeScript', 'Node.js', 'GraphQL', 'PostgreSQL', 'AWS Lambda', 'Docker', 'Kotlin'];
-  protected readonly marqueeBottom = ['Express.js', 'Django', 'Tailwind CSS', 'Apollo Client', 'Firebase', 'Puppeteer', 'Jetpack Compose', 'Webpack', 'Vitest'];
+  protected readonly marqueeTop = ['React', 'Angular 21', 'TypeScript', 'Node.js', 'GraphQL', 'PostgreSQL', 'AWS Lambda', 'Docker', 'Kotlin', 'Vue.js'];
+  protected readonly marqueeBottom = ['Express', 'Django', 'Tailwind CSS', 'Apollo Client', 'Firebase', 'DynamoDB', 'Puppeteer', 'Jetpack Compose', 'Webpack', 'Vitest'];
 
   protected readonly cards = [
-    { icon: '◈', title: 'Frontend', body: 'React.js · Angular 21 · TypeScript · JavaScript ES6+ · HTML5 · CSS3 · Tailwind · Bootstrap' },
-    { icon: '◇', title: 'Backend', body: 'Node.js · Express · Python · Django · Flask · Java · REST APIs · GraphQL · Apollo' },
-    { icon: '◆', title: 'Database', body: 'PostgreSQL · MySQL · SQLite · Firebase' },
-    { icon: '✦', title: 'Cloud & DevOps', body: 'AWS Lambda · API Gateway · Docker · Git · GitHub' },
-    { icon: '✧', title: 'Tools', body: 'Appsmith · Puppeteer · BigCommerce Stencil · Webpack · Vitest · Postman' },
-    { icon: '✺', title: 'Soft Skills', body: 'Problem Solving · Cross-functional Collaboration · Communication' }
+    { icon: '◈', title: 'Languages', body: 'TypeScript · JavaScript (ES6+) · Python · Kotlin · SQL · HTML5 · CSS3' },
+    { icon: '◇', title: 'Frontend', body: 'React · Angular 21 (SSR, Signals, RxJS) · Vue.js · Apollo Client · Tailwind CSS · Angular Material' },
+    { icon: '◆', title: 'Backend', body: 'Node.js · Express · GraphQL · REST APIs · Django · JWT auth · Stripe API' },
+    { icon: '✦', title: 'Databases', body: 'PostgreSQL · Prisma · libSQL / SQLite · DynamoDB · Firebase' },
+    { icon: '✧', title: 'Cloud & DevOps', body: 'AWS (Lambda, API Gateway, S3, CloudFront) · Docker · GitHub Actions CI/CD' },
+    { icon: '✺', title: 'Mobile & Tools', body: 'Android: Kotlin · Jetpack Compose · Vitest · Puppeteer · Sharp · Webpack · BigCommerce Stencil · Postman · Git' }
   ];
 }

@@ -21,3 +21,5 @@
 .xp-card__list li { padding-left: 28px; position: relative; color: var(--text-dim); }
 .xp-card__list li::before { content: "▸"; position: absolute; left: 4px; color: var(--accent-2); }
 .xp-card__list strong { color: var(--text); }
+.xp-card__link { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.xp-card__link:hover { color: var(--text); }

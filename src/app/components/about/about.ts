@@ -14,7 +14,7 @@ import { CountUp } from '../../directives/count-up';
 export class About {
   protected readonly stats = [
     { value: 2, suffix: '+ yrs', label: 'Production experience' },
-    { value: 63, suffix: '', label: 'REST endpoints migrated' },
+    { value: 63, suffix: '', label: 'REST endpoints re-architected' },
     { value: 100, suffix: '+', label: 'Dashboard users served' },
     { value: 40, suffix: '%', label: 'Faster API responses' }
   ];
